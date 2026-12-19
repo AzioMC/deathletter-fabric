@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "deathletter",
+	"version": "${version}",
+	"name": "DeathLetter",
+	"description": "A Minecraft survival challenge mod inspired by GoofyGang. Players must adapt to randomly selected letters as the world around them collapses. Only blocks matching the selected letter remain.",
+	"authors": ["KooBrs"],
+	"contact": { "homepage": "https://mcreator.net" },
+	"license": "CC-BY-4.0",
+	"environment": "server",
+	"entrypoints": {
+		"main": ["net.mcreator.deathletter.DeathletterMod"]
+	},
+	"depends": {
+		"fabricloader": ">=0.17.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
