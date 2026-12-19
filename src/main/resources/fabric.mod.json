@@ -7,7 +7,7 @@
 	"authors": ["KooBrs"],
 	"contact": { "homepage": "https://mcreator.net" },
 	"license": "CC-BY-4.0",
-	"environment": "server",
+	"environment": "*",
 	"entrypoints": {
 		"main": ["net.mcreator.deathletter.DeathletterMod"]
 	},
