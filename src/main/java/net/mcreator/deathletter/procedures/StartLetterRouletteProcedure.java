@@ -20,11 +20,19 @@ public class StartLetterRouletteProcedure {
 	private static int lastSpinTick = 0;
 	private static char currentLetter = 'A';
 	private static int phase = 0;
+	/** 0 = random; otherwise the letter an admin chose with /deathletter start <letter> */
+	private static char forcedLetter = 0;
 
 	public static void execute(MinecraftServer server) {
+		execute(server, (char) 0);
+	}
+
+	/** Starts a round; if 'chosenLetter' is A-Z the roulette lands on that letter instead of a random one. */
+	public static void execute(MinecraftServer server, char chosenLetter) {
 		if (active || server == null || server.getPlayerList().getPlayers().isEmpty()) {
 			return;
 		}
+		forcedLetter = chosenLetter;
 		active = true;
 		phase = 0;
 		ticks = 0;
@@ -58,7 +66,11 @@ public class StartLetterRouletteProcedure {
 				}
 			}
 			if (ticks >= 61) {
-				SelectLetterProcedure.execute();
+				if (forcedLetter != 0) {
+					SelectLetterProcedure.set(forcedLetter);
+				} else {
+					SelectLetterProcedure.execute();
+				}
 				currentLetter = SelectLetterProcedure.getSelectedLetter();
 				phase = 1;
 				ticks = 0;

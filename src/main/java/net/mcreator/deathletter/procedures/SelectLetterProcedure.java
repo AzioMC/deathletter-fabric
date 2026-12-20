@@ -12,6 +12,12 @@ public class SelectLetterProcedure {
 		letterSelected = true;
 	}
 
+	/** Pick a specific letter instead of a random one. */
+	public static void set(char letter) {
+		selectedLetter = Character.toUpperCase(letter);
+		letterSelected = true;
+	}
+
 	public static char getSelectedLetter() {
 		return selectedLetter;
 	}
