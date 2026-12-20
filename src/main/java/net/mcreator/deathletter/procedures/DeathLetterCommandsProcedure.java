@@ -37,7 +37,20 @@ public class DeathLetterCommandsProcedure {
 												return 0;
 											}
 											return start(context.getSource(), Character.toUpperCase(text.charAt(0)));
-										}))));
+										})))
+						// /deathletter auto on|off -> turn the automatic rounds (every 2 minutes) on or off
+						.then(Commands.literal("auto")
+								.requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+								.then(Commands.literal("on").executes(context -> {
+									DeathLetterPlayerTickProcedure.setAutoStart(true);
+									context.getSource().sendSuccess(() -> Component.literal("Automatic DeathLetter rounds are ON (every 2 minutes)."), true);
+									return 1;
+								}))
+								.then(Commands.literal("off").executes(context -> {
+									DeathLetterPlayerTickProcedure.setAutoStart(false);
+									context.getSource().sendSuccess(() -> Component.literal("Automatic DeathLetter rounds are OFF."), true);
+									return 1;
+								}))));
 	}
 
 	private static int start(CommandSourceStack source, char letter) {
